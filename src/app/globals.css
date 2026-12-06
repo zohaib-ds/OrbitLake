@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/*
+  OrbitLake design tokens
+  Snow   #FAFBFD  page
+  Mist   #EEF2F7  quiet surfaces
+  Rule   #DCE3EC  hairlines
+  Navy   #0A1C3D  ink and the dark sections
+  Slate  #4F5D75  secondary text
+  Flight orange #F26A1B  the one accent: actions and live signals
+  Ice    #8FB0E3  lines on navy
+*/
+@theme {
+  --color-snow: #fafbfd;
+  --color-mist: #eef2f7;
+  --color-rule: #dce3ec;
+  --color-navy: #0a1c3d;
+  --color-navy-2: #12284f;
+  --color-navy-3: #1c3664;
+  --color-slate: #4f5d75;
+  --color-orange: #f26a1b;
+  --color-orange-deep: #d9560c;
+  --color-orange-soft: #ffe8da;
+  --color-ice: #8fb0e3;
+  --color-bronze: #c8834b;
+  --color-silver: #9aa7ba;
+  --color-gold: #e0ad3a;
+
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-orbit: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-snow);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: white;
+}
+
+/* Type: one family, width is the expressive axis */
+.display {
+  font-stretch: 125%;
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.heading {
+  font-stretch: 118%;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.wide {
+  font-stretch: 112%;
+}
+.measure {
+  max-width: 34em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Hairline coordinate grid used behind light sections */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgb(10 28 61 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 28 61 / 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.chart-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(143 176 227 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(143 176 227 / 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero orbit: lake ripples */
+@keyframes ripple {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 4.8s var(--ease-orbit) infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(242 106 27 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(242 106 27 / 0);
+  }
+}
+.live-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.dash-flow {
+  stroke-dasharray: 4 6;
+  animation: dash-flow 1.6s linear infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Custom cursor hides the system cursor only on fine pointers */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [role="button"],
+  html.has-cursor summary {
+    cursor: none;
+  }
+  html.has-cursor input,
+  html.has-cursor textarea,
+  html.has-cursor select {
+    cursor: text;
+  }
+}
+
+.stretch-hover {
+  font-stretch: 100%;
+  transition:
+    font-stretch 0.6s var(--ease-orbit),
+    color 0.3s ease;
+}
+.stretch-hover:hover {
+  font-stretch: 125%;
+}

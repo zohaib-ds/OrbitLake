@@ -1,0 +1,20 @@
+# Images for the OrbitLake site
+
+Drop these files in exactly these folders, with exactly these names.
+Until a file is added, the site shows a tidy orbit placeholder in its place, so nothing looks broken.
+After adding images, commit and push: the site rebuilds and picks them up.
+
+| File | What it should be | Size and shape |
+|---|---|---|
+| `founder/portrait.jpg` | **You.** Head and shoulders, looking at the camera, plain light or softly blurred background, natural daylight, smart-casual shirt. Smiling slightly. No sunglasses, no car selfies, no busy backgrounds. | 1200 × 1500 px (portrait, 4:5) |
+| `work/textile-pipeline.jpg` | A screenshot of the garment manufacturer's invoice pipeline: the Power BI report page or the lakehouse/pipeline view. **Blur customer names and amounts, and ask the client before publishing.** | 1600 × 1100 px (landscape) |
+| `work/nyc-311.jpg` | A screenshot from your NYC 311 Fabric project: the lineage view, a notebook, or the final dashboard. | 1600 × 1100 px (landscape) |
+| `certs/dp-600.png` | Your DP-600 badge image, downloaded from Credly or Microsoft Learn | 300 × 300 px, transparent PNG |
+| `certs/dp-700.png` | Your DP-700 badge image | 300 × 300 px, transparent PNG |
+| `certs/dp-800.png` | Your DP-800 badge image | 300 × 300 px, transparent PNG |
+
+Tips
+- Keep each JPG under about 400 KB. Squoosh (squoosh.app) shrinks images without visible loss.
+- File names are case-sensitive: `portrait.jpg`, not `Portrait.JPG`.
+- The picture shown when the site is shared on LinkedIn or WhatsApp is generated automatically, so you don't need to add one.
+- A logo isn't needed yet. When it's ready, it replaces the text "OrbitLake" in the top bar and `src/app/icon.svg` (the browser tab icon).
