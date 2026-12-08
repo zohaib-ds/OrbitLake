@@ -30,14 +30,14 @@ export type OrbitIcon = "layers" | "spark" | "cloud" | "chart" | "erp" | "crm" |
 export type OrbitRing = { kind: "platform" | "source"; nodes: { label: string; icon: OrbitIcon }[] };
 
 export const hero = {
-  // Other headline options (swap any of these in):
-  //  "One version of the truth. Finally."
-  //  "Stop rebuilding the same report every Monday."
-  //  "Every system. One source of truth."
-  //  "Your numbers, finally on the same page."
-  lines: ["Stop arguing about", "whose numbers", "are right."],
+  // Other headline options (swap any of these in, two short lines work best):
+  //  ["Every number.", "One truth."]
+  //  ["Stop arguing about", "whose numbers are right."]
+  //  ["Your data is everywhere.", "Your answers aren't."]
+  //  ["One version of the truth.", "Finally."]
+  lines: ["Your numbers don't agree.", "We fix that."],
   intro:
-    "OrbitLake brings your ERP, spreadsheets and apps into one trusted data platform on Microsoft Fabric, Databricks and Power BI, so every team works from the same numbers.",
+    "Your ERP, spreadsheets and apps each tell a different story. OrbitLake brings them into one trusted data platform on Microsoft Fabric, Databricks and Power BI, so every decision starts from the same numbers.",
   primaryCta: "Book a free call",
   secondaryCta: "See what we do",
   // The orbit animation. Inner ring: platforms we build on. Outer rings: the systems data comes from.

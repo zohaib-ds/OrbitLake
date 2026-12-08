@@ -36,55 +36,55 @@ export default function Hero() {
       <div
         aria-hidden
         className="chart-grid absolute inset-0 -z-10"
-        style={{ maskImage: "radial-gradient(ellipse 80% 70% at 65% 45%, black 20%, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 65% 45%, black 20%, transparent 75%)" }}
+        style={{ maskImage: "radial-gradient(ellipse 75% 70% at 50% 55%, black 20%, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse 75% 70% at 50% 55%, black 20%, transparent 75%)" }}
       />
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1320px] flex-col justify-center px-5 pb-10 pt-28 md:px-8 lg:pt-32">
-        {/* Text sits in its own row and the orbit in the next, so they can never overlap at any zoom level */}
-        <motion.div style={{ y: textY }} className="relative z-10 grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="@container lg:col-span-7">
-            <motion.h1 className="display text-[clamp(2.3rem,10.5cqi,3.6rem)] lg:text-[min(8.6cqi,6rem)]" style={{ fontStretch }}>
-              {hero.lines.map((line, i) => (
-                <span key={line} className="block overflow-hidden pb-[0.06em]">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "108%" }}
-                    animate={{ y: 0 }}
-                    transition={{ delay: 0.1 + i * 0.12, duration: 1.15, ease }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </motion.h1>
-          </div>
+        {/* One centred column: headline, line, buttons, then the orbit as the stage below */}
+        <motion.div style={{ y: textY }} className="@container relative z-10 mx-auto flex w-full flex-col items-center text-center">
+          <motion.h1
+            className="display text-[clamp(2.3rem,11cqi,3.8rem)] [text-wrap:balance] md:text-[min(6.3cqi,6.6rem)]"
+            style={{ fontStretch }}
+          >
+            {hero.lines.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.08em]">
+                <motion.span
+                  className="block"
+                  initial={{ y: "108%" }}
+                  animate={{ y: 0 }}
+                  transition={{ delay: 0.1 + i * 0.16, duration: 1.2, ease }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </motion.h1>
 
-          <div className="lg:col-span-5 lg:pb-3">
-            <motion.p
-              className="max-w-[34em] text-[1.05rem] leading-relaxed text-slate md:text-[1.12rem]"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.9, ease }}
-            >
-              {hero.intro}
-            </motion.p>
-            <motion.div
-              className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.85, duration: 0.9, ease }}
-            >
-              <Magnetic href={book} external={!!site.bookingUrl}>
-                {hero.primaryCta}
-              </Magnetic>
-              <Magnetic href="#services" variant="outline">
-                {hero.secondaryCta}
-              </Magnetic>
-            </motion.div>
-          </div>
+          <motion.p
+            className="mt-7 max-w-[38em] text-[1.05rem] leading-relaxed text-slate [text-wrap:balance] md:text-[1.15rem]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.75, duration: 0.9, ease }}
+          >
+            {hero.intro}
+          </motion.p>
+
+          <motion.div
+            className="mt-9 flex flex-wrap justify-center gap-3"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.9, ease }}
+          >
+            <Magnetic href={book} external={!!site.bookingUrl} className="min-w-[13rem]">
+              {hero.primaryCta}
+            </Magnetic>
+            <Magnetic href="#services" variant="outline" className="min-w-[13rem]">
+              {hero.secondaryCta}
+            </Magnetic>
+          </motion.div>
         </motion.div>
 
-        <div className="relative left-1/2 mt-10 w-[170%] -translate-x-1/2 sm:w-[125%] lg:mt-6 lg:w-full lg:max-w-[1120px]">
+        <div className="relative left-1/2 mt-8 w-[170%] -translate-x-1/2 sm:w-[125%] lg:mt-4 lg:w-full lg:max-w-[1060px]">
           <div className="relative aspect-[890/380]">
             <motion.div className="h-full w-full" style={{ y: orbitY, scale: orbitScale, rotate: orbitRotate, opacity: orbitOpacity }}>
               <motion.div
@@ -126,9 +126,9 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1, duration: 1 }}
         >
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-10">
+          <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-center md:gap-10 md:text-left">
             <p className="text-[0.82rem] text-slate">Microsoft Certified</p>
-            <ul className="flex flex-wrap gap-x-8 gap-y-2">
+            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
               {certifications.map((c) => (
                 <li key={c.code} className="flex items-center gap-2.5 text-[0.88rem]">
                   <span className="rounded-md bg-navy px-1.5 py-0.5 text-[0.7rem] font-semibold text-white wide">{c.code}</span>
