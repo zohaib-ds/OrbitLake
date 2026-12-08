@@ -444,13 +444,14 @@ export const work = [
     link: "",
   },
   {
-    title: "NYC 311 on Microsoft Fabric",
-    status: "Open project",
-    body: "A public reference build on New York City's 311 service-request data, tackling the problems real pipelines hit: incremental loads, reruns, schema drift, data quality checks and slowly changing dimensions.",
-    tags: ["Microsoft Fabric", "Spark", "SCD2", "Data quality"],
-    image: "/images/work/nyc-311.jpg",
+    title: "Medical-device market share analysis",
+    status: "Sample project",
+    body: "A Power BI build on medical-device sales data that cleans duplicate and unmapped invoice lines, tracks market share by product and region, and shows exactly why share went up or down. Every number is reconciled against control totals before it reaches a chart.",
+    tags: ["Power BI", "DAX", "Power Query", "Row-level security", "Data quality"],
+    image: "/images/work/medtech-market-share.jpg",
     link: "",
   },
+
 ];
 
 export const founder = {

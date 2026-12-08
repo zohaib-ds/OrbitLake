@@ -8,7 +8,7 @@ After adding images, commit and push: the site rebuilds and picks them up.
 |---|---|---|
 | `founder/portrait.jpg` | **You.** Head and shoulders, looking at the camera, plain light or softly blurred background, natural daylight, smart-casual shirt. Smiling slightly. No sunglasses, no car selfies, no busy backgrounds. | 1200 × 1500 px (portrait, 4:5) |
 | `work/textile-pipeline.jpg` | A screenshot of the garment manufacturer's invoice pipeline: the Power BI report page or the lakehouse/pipeline view. **Blur customer names and amounts, and ask the client before publishing.** | 1600 × 1100 px (landscape) |
-| `work/nyc-311.jpg` | A screenshot from your NYC 311 Fabric project: the lineage view, a notebook, or the final dashboard. | 1600 × 1100 px (landscape) |
+| `work/medtech-market-share.jpg` | Added: the MedTech market share Power BI report (Investigation page). Replace it with another page if you prefer. | 1600 × 1100 px (landscape) |
 | `certs/dp-600.png` | Your DP-600 badge image, downloaded from Credly or Microsoft Learn | 300 × 300 px, transparent PNG |
 | `certs/dp-700.png` | Your DP-700 badge image | 300 × 300 px, transparent PNG |
 | `certs/dp-800.png` | Your DP-800 badge image | 300 × 300 px, transparent PNG |
