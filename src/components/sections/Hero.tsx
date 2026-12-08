@@ -61,7 +61,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-7 max-w-[38em] text-[1.05rem] leading-relaxed text-slate [text-wrap:balance] md:text-[1.15rem]"
+            className="mt-6 max-w-[36em] text-[1.05rem] leading-relaxed text-slate [text-wrap:balance] md:text-[1.15rem]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.75, duration: 0.9, ease }}
@@ -70,7 +70,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-9 flex flex-wrap justify-center gap-3"
+            className="mt-8 flex flex-wrap justify-center gap-3"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.9, ease }}
@@ -84,7 +84,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        <div className="relative left-1/2 mt-8 w-[170%] -translate-x-1/2 sm:w-[125%] lg:mt-4 lg:w-full lg:max-w-[1060px]">
+        <div className="relative left-1/2 mt-4 w-[170%] -translate-x-1/2 sm:w-[125%] lg:-mt-10 lg:w-full lg:max-w-[1060px]">
           <div className="relative aspect-[890/380]">
             <motion.div className="h-full w-full" style={{ y: orbitY, scale: orbitScale, rotate: orbitRotate, opacity: orbitOpacity }}>
               <motion.div

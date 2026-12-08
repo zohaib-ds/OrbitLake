@@ -37,7 +37,7 @@ export const hero = {
   //  ["One version of the truth.", "Finally."]
   lines: ["Your numbers don't agree.", "We fix that."],
   intro:
-    "Your ERP, spreadsheets and apps each tell a different story. OrbitLake brings them into one trusted data platform on Microsoft Fabric, Databricks and Power BI, so every decision starts from the same numbers.",
+    "Sales has one number. Finance has another. We bring it all into one place on Microsoft Fabric, Databricks and Power BI, so your whole team trusts the same numbers.",
   primaryCta: "Book a free call",
   secondaryCta: "See what we do",
   // The orbit animation. Inner ring: platforms we build on. Outer rings: the systems data comes from.
