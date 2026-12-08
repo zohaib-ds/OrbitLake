@@ -77,10 +77,10 @@ export default function Founder({ images }: { images: Record<string, boolean> })
         <div className="relative lg:col-span-5">
           <div className="relative mx-auto max-w-[440px] lg:sticky lg:top-28">
             <svg viewBox="0 0 440 550" className="pointer-events-none absolute -inset-6 z-10 h-[calc(100%+3rem)] w-[calc(100%+3rem)] overflow-visible" aria-hidden>
-              <g transform="rotate(-12 220 300)">
-                <ellipse cx="220" cy="300" rx="250" ry="70" fill="none" stroke="#0A1C3D" strokeOpacity=".22" />
+              <g transform="rotate(-8 220 480)">
+                <ellipse cx="220" cy="480" rx="250" ry="60" fill="none" stroke="#0A1C3D" strokeOpacity=".22" />
                 <circle r="6" fill="#F26A1B">
-                  <animateMotion dur="12s" repeatCount="indefinite" path="M470 300 A250 70 0 1 1 -30 300 A250 70 0 1 1 470 300" />
+                  <animateMotion dur="12s" repeatCount="indefinite" path="M470 480 A250 60 0 1 1 -30 480 A250 60 0 1 1 470 480" />
                 </circle>
               </g>
             </svg>
