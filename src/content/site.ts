@@ -8,7 +8,7 @@ export const site = {
   url: "https://orbitlake.com",
   description:
     "OrbitLake designs, builds and supports data platforms on Microsoft Fabric, Databricks and Power BI — from your ERP to the dashboard your team opens every morning.",
-  email: "hello@orbitlake.com",
+  email: "contact@orbitlake.com",
   // Paste your real links here. Leave a link empty ("") to hide it.
   bookingUrl: "", // e.g. your Calendly link. Empty = "Book a call" scrolls to the contact form.
   linkedin: "https://www.linkedin.com/company/orbitlake",

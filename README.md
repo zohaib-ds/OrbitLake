@@ -15,7 +15,7 @@ src/content/site.ts
 Edit it, commit, push. You never need to open the components to change copy.
 
 Things to fill in there first:
-- `email` (currently `hello@orbitlake.com`, which only works once you own the domain)
+- `email`: `contact@orbitlake.com`, the address shown on the site and used by the contact form
 - `bookingUrl`: a Calendly or Microsoft Bookings link. While it's empty, "Book a call" scrolls to the contact form.
 - `founderLinkedin`, `credlyUrl`, `blogUrl`
 
