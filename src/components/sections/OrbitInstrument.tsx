@@ -2,27 +2,30 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import type { OrbitIcon, OrbitRing } from "@/content/site";
 
 /**
- * The hero "instrument": source systems travel on tilted orbits around a lake.
+ * The hero "instrument".
+ * Inner ring (navy chips): the platforms OrbitLake builds on.
+ * Outer rings (white chips): the systems a business already runs on.
  * Every so often a system sends a packet of data down into the lake, which
- * ripples as it lands. Hovering speeds the whole system up; moving the mouse
- * tilts it in 3D.
+ * ripples as it lands. Hovering speeds everything up; the mouse tilts it in 3D.
  *
- * Positions are updated directly on the SVG every frame (requestAnimationFrame)
- * instead of through React, which keeps it smooth.
+ * All rings turn at the same speed, so the layout is rigid and the labels
+ * never collide. The phases below were found by checking every position of a
+ * full turn for overlapping labels.
  */
 
-type OrbitSpec = { rx: number; ry: number; tilt: number; speed: number };
+type OrbitSpec = { rx: number; ry: number; tilt: number; phase: number };
 
 const ORBITS: OrbitSpec[] = [
-  { rx: 178, ry: 60, tilt: -9, speed: 0.17 },
-  { rx: 268, ry: 92, tilt: 5, speed: -0.115 },
-  { rx: 362, ry: 126, tilt: -3, speed: 0.08 },
+  { rx: 170, ry: 62, tilt: -6, phase: 0 },
+  { rx: 272, ry: 100, tilt: 4, phase: 5.2918 },
+  { rx: 370, ry: 138, tilt: -3, phase: 2.9792 },
 ];
-
-const LAKE = { rx: 112, ry: 37 };
-const PARTICLES = 16;
+const SPEED = 0.085; // radians per second
+const LAKE = { rx: 108, ry: 36 };
+const PARTICLES = 14;
 const SPLASHES = 6;
 
 function rotate(x: number, y: number, deg: number) {
@@ -32,7 +35,7 @@ function rotate(x: number, y: number, deg: number) {
 
 function halfPath(o: OrbitSpec, front: boolean) {
   const pts: string[] = [];
-  const steps = 48;
+  const steps = 56;
   for (let i = 0; i <= steps; i++) {
     const th = (front ? 0 : Math.PI) + (Math.PI * i) / steps;
     const p = rotate(o.rx * Math.cos(th), o.ry * Math.sin(th), o.tilt);
@@ -41,7 +44,40 @@ function halfPath(o: OrbitSpec, front: boolean) {
   return pts.join(" ");
 }
 
-export default function OrbitInstrument({ sources }: { sources: string[][] }) {
+/** Simple, generic glyphs (not product logos), drawn in a 16×16 box. */
+function Glyph({ icon, color }: { icon: OrbitIcon; color: string }) {
+  const p = { fill: "none", stroke: color, strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  switch (icon) {
+    case "layers":
+      return (
+        <g>
+          <rect x="2" y="2.5" width="12" height="3" rx="1.5" fill="#E0AD3A" />
+          <rect x="2" y="6.5" width="12" height="3" rx="1.5" fill="#9AA7BA" />
+          <rect x="2" y="10.5" width="12" height="3" rx="1.5" fill="#C8834B" />
+        </g>
+      );
+    case "spark":
+      return <path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" {...p} />;
+    case "cloud":
+      return <path d="M4.5 12.5h7.2a3 3 0 0 0 .3-6A4 4 0 0 0 4.3 7.3a2.6 2.6 0 0 0 .2 5.2z" {...p} />;
+    case "chart":
+      return <path d="M2 14h12M4 14V9M8 14V5M12 14V2.5" {...p} />;
+    case "erp":
+      return <path d="M2 14V6.5l4 2.5V6.5l4 2.5V3h4v11z" {...p} />;
+    case "crm":
+      return <path d="M5.5 7.5a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6zM1.5 13.5a4 4 0 0 1 8 0M11 7a2 2 0 1 0 0-4M12 13.5h2.5a3.5 3.5 0 0 0-3-3.4" {...p} />;
+    case "sheet":
+      return <path d="M2.5 2.5h11v11h-11zM2.5 6.2h11M2.5 9.8h11M6.2 2.5v11" {...p} />;
+    case "db":
+      return <path d="M2.5 4c0-1.1 2.5-2 5.5-2s5.5.9 5.5 2-2.5 2-5.5 2-5.5-.9-5.5-2zM2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" {...p} />;
+    case "file":
+      return <path d="M4 1.5h5l3.5 3.5v9.5H4zM9 1.5V5h3.5M6 8.5h4.5M6 11h4.5" {...p} />;
+    case "api":
+      return <path d="M5.5 2C4 2 4 3 4 4.5S3.6 7.5 2 8c1.6.5 2 2 2 3.5S4 14 5.5 14M10.5 2C12 2 12 3 12 4.5s.4 3 2 3.5c-1.6.5-2 2-2 3.5s0 2.5-1.5 2.5" {...p} />;
+  }
+}
+
+export default function OrbitInstrument({ rings }: { rings: OrbitRing[] }) {
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<SVGGElement>(null);
@@ -53,18 +89,18 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
 
   const nodes = useMemo(
     () =>
-      sources.flatMap((list, oi) =>
-        list.map((label, j) => ({
-          label,
-          orbit: oi,
-          theta0: (Math.PI * 2 * j) / list.length + oi * 0.8 + 0.4,
-          w: Math.round(label.length * 7.3 + 26),
+      rings.flatMap((ring, oi) =>
+        ring.nodes.map((n, j) => ({
+          ...n,
+          platform: ring.kind === "platform",
+          orbit: Math.min(oi, ORBITS.length - 1),
+          theta0: (Math.PI * 2 * j) / ring.nodes.length,
+          w: Math.round(n.label.length * 7.3 + 46),
         }))
       ),
-    [sources]
+    [rings]
   );
 
-  // Mouse tilt
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const rotX = useSpring(rx, { stiffness: 60, damping: 18 });
@@ -73,10 +109,8 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
   useEffect(() => {
     if (reduce) return;
     const onMove = (e: PointerEvent) => {
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      ry.set(nx * 14);
-      rx.set(-ny * 10);
+      ry.set((e.clientX / window.innerWidth - 0.5) * 12);
+      rx.set(-(e.clientY / window.innerHeight - 0.5) * 9);
     };
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
@@ -84,22 +118,21 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
 
   useEffect(() => {
     const place = (t: number) => {
-      const positions: { x: number; y: number; front: boolean }[] = [];
+      const positions: { x: number; y: number; source: boolean }[] = [];
       nodes.forEach((n, k) => {
         const o = ORBITS[n.orbit];
-        const th = n.theta0 + o.speed * t;
-        const depth = Math.sin(th); // +1 = nearest to viewer
+        const th = o.phase + n.theta0 + SPEED * t;
+        const depth = Math.sin(th);
         const p = rotate(o.rx * Math.cos(th), o.ry * depth, o.tilt);
-        const front = depth > 0;
         const s = 0.8 + 0.2 * ((depth + 1) / 2);
         const g = nodeRefs.current[k];
         if (g) {
           g.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${s.toFixed(3)})`);
-          g.style.opacity = (0.5 + 0.5 * ((depth + 1) / 2)).toFixed(3);
-          const parent = front ? frontRef.current : backRef.current;
+          g.style.opacity = (0.55 + 0.45 * ((depth + 1) / 2)).toFixed(3);
+          const parent = depth > 0 ? frontRef.current : backRef.current;
           if (parent && g.parentNode !== parent) parent.appendChild(g);
         }
-        positions.push({ x: p.x, y: p.y, front });
+        positions.push({ x: p.x, y: p.y, source: !n.platform });
       });
       return positions;
     };
@@ -121,38 +154,29 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
     let spawn = 0.4;
     let visible = true;
 
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) {
-        last = performance.now();
-        raf = requestAnimationFrame(loop);
-      }
-    });
-    if (wrapRef.current) io.observe(wrapRef.current);
-
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       speed += (targetSpeed.current - speed) * 0.04;
       t += dt * speed;
       const pos = place(t);
+      const sources = pos.filter((q) => q.source);
 
       spawn -= dt * speed;
-      if (spawn <= 0) {
-        spawn = 0.35 + Math.random() * 0.55;
+      if (spawn <= 0 && sources.length) {
+        spawn = 0.4 + Math.random() * 0.6;
         const p = parts.find((q) => !q.active);
         if (p) {
-          const k = Math.floor(Math.random() * pos.length);
-          const src = pos[k];
+          const src = sources[Math.floor(Math.random() * sources.length)];
           p.active = true;
           p.life = 0;
-          p.dur = 1.15 + Math.random() * 0.5;
+          p.dur = 1.2 + Math.random() * 0.5;
           p.sx = src.x;
           p.sy = src.y;
           p.ex = (Math.random() - 0.5) * LAKE.rx * 0.9;
           p.ey = (Math.random() - 0.5) * LAKE.ry * 0.6;
           p.cx = src.x * 0.35;
-          p.cy = Math.min(src.y, 0) - 110 - Math.random() * 60;
+          p.cy = Math.min(src.y, 0) - 90 - Math.random() * 50;
         }
       }
 
@@ -193,14 +217,24 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
         const u = Math.min(1, s.life);
         el.setAttribute("cx", s.x.toFixed(1));
         el.setAttribute("cy", s.y.toFixed(1));
-        el.setAttribute("rx", (4 + u * 52).toFixed(1));
-        el.setAttribute("ry", (1.4 + u * 17).toFixed(1));
+        el.setAttribute("rx", (4 + u * 50).toFixed(1));
+        el.setAttribute("ry", (1.4 + u * 16).toFixed(1));
         el.style.opacity = (0.9 * (1 - u)).toFixed(3);
         if (s.life >= 1) s.active = false;
       });
 
       if (visible) raf = requestAnimationFrame(loop);
     };
+
+    const io = new IntersectionObserver(([e]) => {
+      const was = visible;
+      visible = e.isIntersecting;
+      if (visible && !was) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
+    });
+    if (wrapRef.current) io.observe(wrapRef.current);
     raf = requestAnimationFrame(loop);
 
     return () => {
@@ -216,22 +250,25 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
       style={{ perspective: 1400 }}
       onPointerEnter={() => (targetSpeed.current = 2.6)}
       onPointerLeave={() => (targetSpeed.current = 1)}
-      data-cursor-label="Faster"
     >
       <motion.div className="h-full w-full" style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}>
-        <svg viewBox="-430 -250 860 500" className="h-full w-full overflow-visible" role="img" aria-label="Business systems such as SAP, Odoo, Excel and SQL Server orbiting a central data lake and sending data into it">
+        <svg
+          viewBox="-445 -215 890 380"
+          className="h-full w-full overflow-visible"
+          role="img"
+          aria-label="Systems such as SAP, Odoo, Excel and SQL Server orbiting a data lake and sending data into it, with Microsoft Fabric, Databricks, Azure and Power BI on the inner ring"
+        >
           <defs>
             <radialGradient id="lake-fill" cx="50%" cy="40%" r="70%">
               <stop offset="0%" stopColor="#1C3664" />
               <stop offset="100%" stopColor="#0A1C3D" />
             </radialGradient>
             <radialGradient id="lake-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#F26A1B" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#F26A1B" stopOpacity="0.2" />
               <stop offset="100%" stopColor="#F26A1B" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* far halves of the orbits */}
           <g fill="none" stroke="#0A1C3D" strokeOpacity="0.16" strokeWidth="1" strokeDasharray="2 5">
             {ORBITS.map((o, i) => (
               <path key={i} d={halfPath(o, false)} />
@@ -240,7 +277,6 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
 
           <g ref={backRef} />
 
-          {/* the lake */}
           <ellipse cx="0" cy="0" rx={LAKE.rx * 1.9} ry={LAKE.ry * 2.2} fill="url(#lake-glow)" />
           <ellipse cx="0" cy="0" rx={LAKE.rx} ry={LAKE.ry} fill="url(#lake-fill)" />
           <g fill="none" strokeWidth="1.2">
@@ -259,8 +295,7 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
             ))}
           </g>
 
-          {/* near halves of the orbits */}
-          <g fill="none" stroke="#0A1C3D" strokeOpacity="0.34" strokeWidth="1.1">
+          <g fill="none" stroke="#0A1C3D" strokeOpacity="0.32" strokeWidth="1.1">
             {ORBITS.map((o, i) => (
               <path key={i} d={halfPath(o, true)} />
             ))}
@@ -270,12 +305,29 @@ export default function OrbitInstrument({ sources }: { sources: string[][] }) {
             {nodes.map((n, k) => (
               <g key={n.label} ref={(el) => { nodeRefs.current[k] = el; }}>
                 <line x1="0" y1="0" x2="0" y2="-14" stroke="#0A1C3D" strokeOpacity="0.35" />
-                <rect x={-n.w / 2} y={-40} width={n.w} height={26} rx={13} fill="#FFFFFF" stroke="#DCE3EC" />
-                <text x="0" y="-22.5" textAnchor="middle" fontSize="12.5" fill="#0A1C3D" style={{ fontStretch: "112%", fontWeight: 500 }}>
+                <rect
+                  x={-n.w / 2}
+                  y={-40}
+                  width={n.w}
+                  height={26}
+                  rx={13}
+                  fill={n.platform ? "#0A1C3D" : "#FFFFFF"}
+                  stroke={n.platform ? "#0A1C3D" : "#DCE3EC"}
+                />
+                <g transform={`translate(${-n.w / 2 + 9} -35)`}>
+                  <Glyph icon={n.icon} color={n.platform ? "#F26A1B" : "#4F5D75"} />
+                </g>
+                <text
+                  x={-n.w / 2 + 31}
+                  y="-22.5"
+                  fontSize="12.5"
+                  fill={n.platform ? "#FFFFFF" : "#0A1C3D"}
+                  style={{ fontStretch: "110%", fontWeight: n.platform ? 600 : 500 }}
+                >
                   {n.label}
                 </text>
-                <circle r="4.5" fill="#0A1C3D" />
-                <circle r="9" fill="none" stroke="#0A1C3D" strokeOpacity="0.2" />
+                <circle r={n.platform ? 5 : 4.5} fill={n.platform ? "#F26A1B" : "#0A1C3D"} />
+                <circle r="9" fill="none" stroke={n.platform ? "#F26A1B" : "#0A1C3D"} strokeOpacity="0.25" />
               </g>
             ))}
           </g>

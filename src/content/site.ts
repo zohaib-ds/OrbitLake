@@ -26,17 +26,51 @@ export const nav = [
   { label: "FAQ", href: "#faq" },
 ];
 
+export type OrbitIcon = "layers" | "spark" | "cloud" | "chart" | "erp" | "crm" | "sheet" | "db" | "file" | "api";
+export type OrbitRing = { kind: "platform" | "source"; nodes: { label: string; icon: OrbitIcon }[] };
+
 export const hero = {
-  lines: ["All your systems.", "One lake you", "can trust."],
+  // Other headline options (swap any of these in):
+  //  "One version of the truth. Finally."
+  //  "Stop rebuilding the same report every Monday."
+  //  "Every system. One source of truth."
+  //  "Your numbers, finally on the same page."
+  lines: ["Stop arguing about", "whose numbers", "are right."],
   intro:
-    "OrbitLake designs, builds and looks after data platforms on Microsoft Fabric, Databricks and Power BI, so the numbers in your ERP, spreadsheets and apps finally agree.",
+    "OrbitLake brings your ERP, spreadsheets and apps into one trusted data platform on Microsoft Fabric, Databricks and Power BI, so every team works from the same numbers.",
   primaryCta: "Book a free call",
   secondaryCta: "See what we do",
-  orbitSources: [
-    ["SAP", "Odoo", "Excel"],
-    ["SQL Server", "Salesforce", "Tally"],
-    ["CSV files", "REST APIs", "Dynamics 365", "Google Sheets"],
-  ],
+  // The orbit animation. Inner ring: platforms we build on. Outer rings: the systems data comes from.
+  // Labels were spaced so they never collide while orbiting; keep 4 per ring and short names if you edit them.
+  orbit: [
+    {
+      kind: "platform",
+      nodes: [
+        { label: "Microsoft Fabric", icon: "layers" },
+        { label: "Databricks", icon: "spark" },
+        { label: "Azure", icon: "cloud" },
+        { label: "Power BI", icon: "chart" },
+      ],
+    },
+    {
+      kind: "source",
+      nodes: [
+        { label: "SAP", icon: "erp" },
+        { label: "Odoo", icon: "erp" },
+        { label: "Dynamics 365", icon: "erp" },
+        { label: "Salesforce", icon: "crm" },
+      ],
+    },
+    {
+      kind: "source",
+      nodes: [
+        { label: "Excel", icon: "sheet" },
+        { label: "SQL Server", icon: "db" },
+        { label: "CSV files", icon: "file" },
+        { label: "REST APIs", icon: "api" },
+      ],
+    },
+  ] as OrbitRing[],
 };
 
 export const certifications = [
