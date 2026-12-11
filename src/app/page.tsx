@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/sections/Hero";
 import Platforms from "@/components/sections/Platforms";
-import Problem from "@/components/sections/Problem";
+import Showcase from "@/components/sections/Showcase";
 import Services from "@/components/sections/Services";
 import Architecture from "@/components/sections/Architecture";
 import Approach from "@/components/sections/Approach";
@@ -28,7 +28,7 @@ export default function Home() {
       <main>
         <Hero />
         <Platforms />
-        <Problem />
+        <Showcase />
         <Services />
         <Architecture />
         <Approach />

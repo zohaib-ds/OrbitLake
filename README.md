@@ -65,11 +65,12 @@ src/
     Magnetic.tsx             buttons that lean toward the pointer
     Stretch.tsx              headings that widen into place as they appear
     ImageSlot.tsx            shows a photo, or a placeholder until it's added
+    showcase/                the example screens (pipeline, dashboard, data checks, AI) and their helpers
     sections/
       Hero.tsx               headline + live "nightly refresh" card
       OrbitInstrument.tsx    systems orbiting the lake, sending data into it
       Platforms.tsx          scrolling strip of platform names
-      Problem.tsx            words light up while scattered files merge into one
+      Showcase.tsx           "What we build": animated example screens that stack as you scroll
       Services.tsx           three service tracks with an animated preview per service
       ServiceVisual.tsx      the small looping illustrations for each service
       Architecture.tsx       interactive reference architecture diagrams (dark section)
