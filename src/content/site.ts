@@ -112,9 +112,6 @@ export const platforms = [
   "Microsoft Foundry",
 ];
 
-export const problem =
-  "Most businesses don't have a data problem. They have a data-in-six-places problem. Finance exports from the ERP, sales keeps its own spreadsheet, and every Monday someone rebuilds the same report by hand. By the time it's ready, the week has already moved on.";
-
 export type Service = {
   title: string;
   summary: string;
@@ -507,5 +504,45 @@ export const contact = {
     "Copilot-ready semantic model",
     "Advisory",
     "Something else",
+  ],
+};
+
+// "What we build" scroll section: each card shows an animated example screen.
+export const showcase = {
+  heading: "What we actually build",
+  intro: "Example screens with sample data, the same kind of work we deliver to clients. Keep scrolling.",
+  items: [
+    {
+      id: "pipelines",
+      label: "Pipelines",
+      title: "Data pipelines that run themselves",
+      body: "Every source loaded, cleaned and checked on a schedule, with each step visible and easy to re-run.",
+      points: ["Only new data moves each night", "Raw, cleaned and business-ready layers", "Failures are loud, never silent"],
+      tags: ["Microsoft Fabric", "Databricks", "Spark"],
+    },
+    {
+      id: "dashboards",
+      label: "Dashboards",
+      title: "Dashboards people actually open",
+      body: "Sales, margin, cash and stock on one screen, refreshed before the workday starts.",
+      points: ["Built on one tested data model", "Drill from total to invoice line", "The same numbers for every team"],
+      tags: ["Power BI", "DAX", "Direct Lake"],
+    },
+    {
+      id: "quality",
+      label: "Data quality",
+      title: "Numbers you can defend",
+      body: "Every refresh is checked against the source before anyone sees it. Problems are held back, not hidden.",
+      points: ["Totals reconciled with the ERP", "Duplicates and bad codes caught", "A clear log of every check"],
+      tags: ["Data quality", "Reconciliation", "Monitoring"],
+    },
+    {
+      id: "ai",
+      label: "AI-ready",
+      title: "Ask a question, get a real answer",
+      body: "Clean, well-described models let Copilot and AI agents answer from the same definitions as your reports.",
+      points: ["Measures named the way you talk", "Descriptions on every table", "Answers trace back to the report"],
+      tags: ["Copilot", "Semantic models", "Microsoft Foundry"],
+    },
   ],
 };
