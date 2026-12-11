@@ -4,16 +4,23 @@ import { createRef, useMemo, type RefObject } from "react";
 import { motion, MotionValue, useScroll, useTransform } from "motion/react";
 import { showcase } from "@/content/site";
 import Stretch from "../Stretch";
-import { Fit } from "../showcase/kit";
-import { AiScreen, DashboardScreen, PipelineScreen, QualityScreen } from "../showcase/screens";
+import { Fit } from "../showcase/ui";
+import { PipelineScreen } from "../showcase/PipelineScreen";
+import { NotebookScreen } from "../showcase/NotebookScreen";
+import { LineageScreen } from "../showcase/LineageScreen";
+import { ReportScreen } from "../showcase/ReportScreen";
+import { ModelScreen } from "../showcase/ModelScreen";
+import { HealthScreen } from "../showcase/HealthScreen";
 
 type Item = (typeof showcase.items)[number];
 
 const screens: Record<string, (props: { p: MotionValue<number> }) => React.ReactNode> = {
   pipelines: PipelineScreen,
-  dashboards: DashboardScreen,
-  quality: QualityScreen,
-  ai: AiScreen,
+  notebook: NotebookScreen,
+  lineage: LineageScreen,
+  report: ReportScreen,
+  model: ModelScreen,
+  health: HealthScreen,
 };
 
 /**
@@ -28,10 +35,10 @@ function Card({ item, i, total, selfRef, nextRef, dwellRef }: { item: Item; i: n
   const { scrollYProgress: exit } = useScroll({ target: nextRef, offset: ["start end", "start start"] });
   const { scrollYProgress: dwell } = useScroll({ target: dwellRef, offset: ["start end", "end end"] });
 
-  const scale = useTransform(exit, [0, 1], [1, last ? 1 : 0.9]);
-  const y = useTransform(exit, [0, 1], [0, last ? 0 : -34]);
-  const rotEnter = useTransform(enter, [0, 1], [3, 0]);
-  const rotExit = useTransform(exit, [0, 1], [0, last ? 0 : -1.6]);
+  const scale = useTransform(exit, [0, 1], [1, last ? 1 : 0.92]);
+  const y = useTransform(exit, [0, 1], [0, last ? 0 : -28]);
+  const rotEnter = useTransform(enter, [0, 1], [1.2, 0]);
+  const rotExit = useTransform(exit, [0, 1], [0, last ? 0 : -0.8]);
   const rotate = useTransform([rotEnter, rotExit], ([a, b]: number[]) => a + b);
   const shade = useTransform(exit, [0, 1], [0, last ? 0 : 0.38]);
   const screenY = useTransform(enter, [0, 1], [80, 0]);
@@ -46,7 +53,7 @@ function Card({ item, i, total, selfRef, nextRef, dwellRef }: { item: Item; i: n
           style={{ scale, y, rotate, transformOrigin: "50% 0%" }}
           aria-labelledby={`showcase-${item.id}`}
         >
-          <div className="relative z-10 flex h-full flex-col p-6 md:p-10 lg:w-[33%] lg:p-12">
+          <div className="relative z-10 flex h-full flex-col p-6 md:p-10 lg:w-[31%] lg:p-12">
             <ul className="flex flex-wrap gap-2" aria-label="Tools">
               {item.tags.map((t) => (
                 <li key={t} className="rounded-full border border-rule bg-white px-3 py-1 text-[0.78rem] text-slate">
@@ -79,20 +86,20 @@ function Card({ item, i, total, selfRef, nextRef, dwellRef }: { item: Item; i: n
             </ol>
           </div>
 
-          <div className="absolute left-[5%] top-[37%] w-[175%] sm:top-[40%] sm:w-[120%] md:left-[8%] lg:left-[35%] lg:top-1/2 lg:w-[67%] lg:-translate-y-1/2">
-          <motion.div style={{ y: screenY }}>
-            <div className="overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_40px_80px_-40px_rgba(10,28,61,.5)]">
-              <Fit>
-                <Screen p={dwell} />
-              </Fit>
-            </div>
-          </motion.div>
+          <div className="absolute left-[5%] top-[47%] w-[175%] sm:top-[44%] sm:w-[120%] md:left-[8%] lg:left-[33.5%] lg:top-1/2 lg:w-[63.5%] lg:-translate-y-1/2">
+            <motion.div style={{ y: screenY }}>
+              <div className="overflow-hidden rounded-xl border border-[#D1D9E0] bg-white shadow-[0_1px_0_rgba(255,255,255,.6)_inset,0_50px_90px_-45px_rgba(10,28,61,.55),0_12px_24px_-16px_rgba(10,28,61,.25)]">
+                <Fit>
+                  <Screen p={dwell} />
+                </Fit>
+              </div>
+            </motion.div>
           </div>
 
           <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-20 bg-navy" style={{ opacity: shade }} />
         </motion.article>
       </div>
-      <div ref={dwellRef} aria-hidden className={last ? "h-[55vh]" : "h-[75vh]"} />
+      <div ref={dwellRef} aria-hidden className={last ? "h-[55vh]" : "h-[65vh]"} />
     </>
   );
 }
