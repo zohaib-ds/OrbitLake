@@ -27,7 +27,7 @@ export default function TrustedBy() {
                   src={l.src}
                   alt={l.name}
                   loading="lazy"
-                  className="max-h-8 w-auto max-w-full object-contain opacity-60 [filter:grayscale(1)_brightness(0)] transition-opacity duration-300 hover:opacity-85"
+                  className="max-h-8 w-auto max-w-full object-contain opacity-70 mix-blend-multiply [filter:grayscale(1)_contrast(1.1)] transition-opacity duration-300 hover:opacity-95"
                 />
               ) : (
                 <span className="whitespace-nowrap text-[1.05rem] font-semibold tracking-[-0.01em] text-[#3A3F47]/65">{l.name}</span>
