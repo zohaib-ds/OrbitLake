@@ -12,12 +12,12 @@ import Faq from "@/components/sections/Faq";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import { availability } from "@/lib/assets";
-import { certifications, founder, work } from "@/content/site";
+import { certifications, founders, work } from "@/content/site";
 
 export default function Home() {
   // Which photos have been added to /public yet (checked when the site is built)
   const images = availability([
-    founder.portrait,
+    ...founders.people.map((p) => p.photo),
     ...work.map((w) => w.image),
     ...certifications.map((c) => c.image),
   ]);
