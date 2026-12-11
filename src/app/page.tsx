@@ -1,6 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/sections/Hero";
-import Platforms from "@/components/sections/Platforms";
+import TrustedBy from "@/components/sections/TrustedBy";
 import Showcase from "@/components/sections/Showcase";
 import Services from "@/components/sections/Services";
 import Architecture from "@/components/sections/Architecture";
@@ -27,7 +27,7 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Platforms />
+        <TrustedBy />
         <Showcase />
         <Services />
         <Architecture />

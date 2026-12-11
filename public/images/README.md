@@ -12,9 +12,17 @@ After adding images, commit and push: the site rebuilds and picks them up.
 | `certs/dp-600.png` | Your DP-600 badge image, downloaded from Credly or Microsoft Learn | 300 × 300 px, transparent PNG |
 | `certs/dp-700.png` | Your DP-700 badge image | 300 × 300 px, transparent PNG |
 | `certs/dp-800.png` | Your DP-800 badge image | 300 × 300 px, transparent PNG |
+| `logos/mycondy.png` | MyCondy logo | Landscape, transparent background, about 400 × 120 px. SVG also works (`mycondy.svg`) |
+| `logos/ecomcircles.png` | EcomCircles logo | same as above |
+| `logos/inde-technology.png` | Inde Technology logo | same as above |
+| `logos/systems.png` | Systems logo | same as above |
+| `logos/abn-amro.png` | ABN AMRO logo | same as above |
+| `logos/fabric-forge.png` | Fabric Forge logo | same as above |
+| `logos/kimura.png` | Kimura logo | same as above |
 
 Tips
 - Keep each JPG under about 400 KB. Squoosh (squoosh.app) shrinks images without visible loss.
+- Logos are turned into one dark grey automatically, so any colour is fine. They need a **transparent** background: a white box would turn into a grey block. Until a logo is added, the company name shows as grey text.
 - File names are case-sensitive: `portrait.jpg`, not `Portrait.JPG`.
 - The picture shown when the site is shared on LinkedIn or WhatsApp is generated automatically, so you don't need to add one.
 - A logo isn't needed yet. When it's ready, it replaces the text "OrbitLake" in the top bar and `src/app/icon.svg` (the browser tab icon).
