@@ -12,10 +12,10 @@ export const site = {
   // Paste your real links here. Leave a link empty ("") to hide it.
   bookingUrl: "", // e.g. your Calendly link. Empty = "Book a call" scrolls to the contact form.
   linkedin: "https://www.linkedin.com/company/orbitlake",
-  founderLinkedin: "",
+  founderLinkedin: "https://www.linkedin.com/in/zohaib-ds/",
   credlyUrl: "", // your Credly / Microsoft Learn transcript link, so visitors can verify certifications
   githubUrl: "https://github.com/zohaib-ds",
-  blogUrl: "", // SchemaForge / Substack
+  blogUrl: "https://substack.com/@zohaibzeeshanz", // SchemaForge / Substack
 };
 
 export const nav = [
@@ -91,6 +91,12 @@ export const certifications = [
     title: "SQL AI Developer Associate",
     detail: "AI-enabled database solutions across SQL platforms.",
     image: "/images/certs/dp-800.png",
+  },
+  {
+    code: "PL-300",
+    title: "Power BI Data Analyst Associate",
+    detail: "Data models, DAX and reports in Power BI.",
+    image: "/images/certs/pl-300.png",
   },
 ];
 
@@ -449,19 +455,41 @@ export const work = [
 
 ];
 
-export const founder = {
-  greeting: "Hi, I'm Zohaib.",
-  role: "Founder and data engineer",
-  paragraphs: [
-    "I started OrbitLake because most growing businesses are sitting on good data they can't use: it's spread across an ERP, a few apps and far too many spreadsheets.",
-    "When you work with OrbitLake you work with me directly. I write the pipelines, build the models and stay until your team is comfortable running them. No account managers, and no hand-offs to someone you haven't met.",
+// "Meet the founders" section. Photos go in /public/images/founder/ (square or 4:5, face centred).
+// certs use the codes from the certifications list above. Remove any link you don't want shown.
+export const founders = {
+  heading: "Meet the founders",
+  intro: "Two Microsoft-certified data engineers. When you work with OrbitLake you work with us directly, with no account managers and no hand-offs.",
+  people: [
+    {
+      name: "Zohaib Zeeshan",
+      role: "Founder, data engineer",
+      photo: "/images/founder/portrait.jpg",
+      bio: "Builds the pipelines, models and reports on Microsoft Fabric, Databricks and Power BI, and stays until your team is comfortable running them.",
+      note: "Speaker on Microsoft Fabric and Foundry at an international Fabric community meetup, 2026",
+      certs: ["DP-600", "DP-700", "DP-800"],
+      links: {
+        linkedin: "https://www.linkedin.com/in/zohaib-ds/",
+        github: "https://github.com/zohaib-ds",
+        medium: "https://medium.com/@zohaibzeeshan",
+        substack: "https://substack.com/@zohaibzeeshanz",
+        reddit: "https://www.reddit.com/user/zohaib-de/",
+      },
+    },
+    {
+      name: "Ankit Patel",
+      role: "Co-founder, senior data engineer",
+      photo: "/images/founder/ankit.jpg",
+      bio: "More than a decade of SQL Server and data platform work, now focused on Microsoft Fabric, Snowflake and Power BI.",
+      note: "",
+      certs: ["DP-600", "DP-700", "DP-800", "PL-300"],
+      links: {
+        linkedin: "https://www.linkedin.com/in/ankit-patel-0b74b478/",
+      },
+    },
   ],
-  talk: {
-    title: "From Data Platforms to AI Agents: Bringing Microsoft Fabric and Microsoft Foundry Together",
-    where: "Speaker at an international Microsoft Fabric community meetup, November 2026",
-  },
-  portrait: "/images/founder/portrait.jpg",
 };
+
 
 export const faqs = [
   {
