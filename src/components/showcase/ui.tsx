@@ -72,8 +72,27 @@ export function Fit({ children }: { children: React.ReactNode }) {
 /** Zooms the screen toward one point as the reader scrolls. */
 export function Camera({ p, from, to, zoom, fx, fy, children }: { p: MotionValue<number>; from: number; to: number; zoom: number; fx: number; fy: number; children: React.ReactNode }) {
   const scale = useTransform(p, [from, to], [1, zoom], { clamp: true });
+  const ref = useRef<HTMLDivElement>(null);
+  // While the zoom is moving, let the graphics card scale the screen (smooth, no redraw each frame).
+  // A moment after it stops, hand it back so the text is redrawn sharp at the new size.
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const off = scale.on("change", () => {
+      const el = ref.current;
+      if (!el) return;
+      el.style.willChange = "transform";
+      clearTimeout(t);
+      t = setTimeout(() => {
+        el.style.willChange = "auto";
+      }, 160);
+    });
+    return () => {
+      off();
+      clearTimeout(t);
+    };
+  }, [scale]);
   return (
-    <motion.div className="absolute inset-0" style={{ scale, transformOrigin: `${fx}px ${fy}px` }}>
+    <motion.div ref={ref} className="absolute inset-0" style={{ scale, transformOrigin: `${fx}px ${fy}px` }}>
       {children}
     </motion.div>
   );
@@ -164,18 +183,18 @@ function Queued({ size }: { size: number }) {
 
 /** Queued until `s`, running until `e`, then done. */
 export function Stat({ p, s, e, size = 14, done = "ok" }: { p: MotionValue<number>; s: number; e: number; size?: number; done?: "ok" | "warn" | "skip" }) {
-  const q = useTransform(p, (v) => (v < s ? 1 : 0));
-  const r = useTransform(p, (v) => (v >= s && v < e ? 1 : 0));
-  const d = useTransform(p, (v) => (v >= e ? 1 : 0));
+  const q = useTransform(p, (v) => (v < s ? "block" : "none"));
+  const r = useTransform(p, (v) => (v >= s && v < e ? "block" : "none"));
+  const d = useTransform(p, (v) => (v >= e ? "block" : "none"));
   return (
     <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>
-      <motion.span className="absolute inset-0" style={{ opacity: q }}>
+      <motion.span className="absolute inset-0" style={{ display: q }}>
         <Queued size={size} />
       </motion.span>
-      <motion.span className="absolute inset-0" style={{ opacity: r }}>
+      <motion.span className="absolute inset-0" style={{ display: r }}>
         <Spin size={size} />
       </motion.span>
-      <motion.span className="absolute inset-0" style={{ opacity: d }}>
+      <motion.span className="absolute inset-0" style={{ display: d }}>
         {done === "ok" && <Ok size={size} />}
         {done === "warn" && <Ok size={size} color="#BF8700" />}
         {done === "skip" && (

@@ -232,3 +232,9 @@ body {
   font-family: "JetBrains Mono Variable", ui-monospace, monospace;
   font-feature-settings: "calt" 0;
 }
+
+/* Looping animations stop while their block is off screen (see MotionProvider). */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}

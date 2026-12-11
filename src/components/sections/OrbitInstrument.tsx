@@ -248,6 +248,7 @@ export default function OrbitInstrument({ rings }: { rings: OrbitRing[] }) {
       ref={wrapRef}
       className="relative h-full w-full"
       style={{ perspective: 1400 }}
+      data-pause-offscreen
       onPointerEnter={() => (targetSpeed.current = 2.6)}
       onPointerLeave={() => (targetSpeed.current = 1)}
     >

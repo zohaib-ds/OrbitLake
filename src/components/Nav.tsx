@@ -50,7 +50,7 @@ export default function Nav() {
       >
         <div
           className={`mx-auto mt-3 flex max-w-[1320px] items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 md:px-6 ${
-            scrolled ? "mx-3 border border-rule/80 bg-snow/80 shadow-[0_8px_30px_-12px_rgba(10,28,61,.18)] backdrop-blur-xl md:mx-auto" : "mx-3 border border-transparent md:mx-auto"
+            scrolled ? "mx-3 border border-rule/80 bg-snow/[.97] shadow-[0_8px_30px_-12px_rgba(10,28,61,.18)] md:mx-auto" : "mx-3 border border-transparent md:mx-auto"
           }`}
         >
           <a href="#top" className="wide text-[1.15rem] font-semibold tracking-tight" aria-label="OrbitLake, back to top">

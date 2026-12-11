@@ -183,6 +183,7 @@ export default function Architecture() {
       ref={ref}
       id="architecture"
       data-theme="dark"
+      data-pause-offscreen
       onPointerMove={onMove}
       className="relative isolate scroll-mt-0 overflow-hidden bg-navy py-28 text-white md:py-36"
       style={{ ["--mx" as string]: "50%", ["--my" as string]: "30%" }}

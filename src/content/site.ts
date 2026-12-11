@@ -508,7 +508,6 @@ export const contact = {
 // "What we build" scroll section: each card shows an animated example screen.
 export const showcase = {
   heading: "What we actually build",
-  intro: "Six screens from the kind of work we deliver, shown with sample data. Keep scrolling and watch each one run.",
   items: [
     {
       id: "pipelines",
