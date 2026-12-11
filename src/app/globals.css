@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
 
 /*
   OrbitLake design tokens
@@ -216,4 +218,17 @@ body {
 }
 .stretch-hover:hover {
   font-stretch: 125%;
+}
+
+/* Example product screens in the "What we build" section */
+.ui-screen {
+  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-stretch: 100%;
+  letter-spacing: -0.003em;
+  color: #1f2328;
+}
+.ui-mono {
+  font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+  font-feature-settings: "calt" 0;
 }
