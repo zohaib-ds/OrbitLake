@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { certifications, hero, site } from "@/content/site";
+import { hero, site } from "@/content/site";
 import OrbitInstrument from "./OrbitInstrument";
 import Magnetic from "../Magnetic";
 
@@ -39,11 +39,11 @@ export default function Hero() {
         style={{ maskImage: "radial-gradient(ellipse 75% 70% at 50% 55%, black 20%, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse 75% 70% at 50% 55%, black 20%, transparent 75%)" }}
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] max-w-[1320px] flex-col justify-center px-5 pb-10 pt-28 md:px-8 lg:pt-32">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1320px] flex-col justify-center px-5 pb-10 pt-28 md:px-8 lg:pt-28 [@media(max-height:820px)]:lg:pt-24">
         {/* One centred column: headline, line, buttons, then the orbit as the stage below */}
         <motion.div style={{ y: textY }} className="@container relative z-10 mx-auto flex w-full flex-col items-center text-center">
           <motion.h1
-            className="display text-[clamp(2.3rem,11cqi,3.8rem)] [text-wrap:balance] md:text-[min(6.3cqi,6.6rem)]"
+            className="display text-[clamp(2.3rem,11cqi,3.8rem)] [text-wrap:balance] md:text-[min(6.3cqi,6.6rem)] [@media(max-height:820px)]:md:text-[min(6.3cqi,10.4vh)]"
             style={{ fontStretch }}
           >
             {hero.lines.map((line, i) => (
@@ -61,7 +61,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-6 max-w-[36em] text-[1.05rem] leading-relaxed text-slate [text-wrap:balance] md:text-[1.15rem]"
+            className="mt-5 max-w-[36em] [@media(max-height:820px)]:mt-4 text-[1.05rem] leading-relaxed text-slate [text-wrap:balance] md:max-w-[50em] md:text-[1.12rem]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.75, duration: 0.9, ease }}
@@ -70,7 +70,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            className="mt-8 flex flex-wrap justify-center gap-3"
+            className="mt-7 flex flex-wrap justify-center gap-3 [@media(max-height:820px)]:mt-6"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.9, ease }}
@@ -84,7 +84,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        <div className="relative left-1/2 mt-4 w-[170%] -translate-x-1/2 sm:w-[125%] lg:-mt-10 lg:w-full lg:max-w-[1060px]">
+        <div className="relative left-1/2 mt-4 w-[170%] -translate-x-1/2 sm:w-[125%] lg:-mt-10 lg:w-full [@media(max-height:820px)]:lg:-mt-12 lg:max-w-[1060px]">
           <div className="relative aspect-[890/380]">
             <motion.div className="h-full w-full" style={{ y: orbitY, scale: orbitScale, rotate: orbitRotate, opacity: orbitOpacity }}>
               <motion.div
@@ -119,25 +119,6 @@ export default function Hero() {
             Data flowing into one lake
           </li>
         </motion.ul>
-
-        <motion.div
-          className="relative z-10 mt-10 border-t border-rule pt-5"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.1, duration: 1 }}
-        >
-          <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-center md:gap-10 md:text-left">
-            <p className="text-[0.82rem] text-slate">Microsoft Certified</p>
-            <ul className="flex flex-wrap justify-center gap-x-8 gap-y-2">
-              {certifications.map((c) => (
-                <li key={c.code} className="flex items-center gap-2.5 text-[0.88rem]">
-                  <span className="rounded-md bg-navy px-1.5 py-0.5 text-[0.7rem] font-semibold text-white wide">{c.code}</span>
-                  <span>{c.title}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

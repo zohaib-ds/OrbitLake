@@ -37,7 +37,7 @@ export const hero = {
   //  ["One version of the truth.", "Finally."]
   lines: ["Your numbers don't agree.", "We fix that."],
   intro:
-    "Sales has one number. Finance has another. We bring it all into one place on Microsoft Fabric, Databricks and Power BI, so your whole team trusts the same numbers.",
+    "Sales has one number, Finance has another. We bring it all into one place on Fabric, Databricks and Power BI, so your whole team trusts the same numbers.",
   primaryCta: "Book a free call",
   secondaryCta: "See what we do",
   // The orbit animation. Inner ring: platforms we build on. Outer rings: the systems data comes from.
@@ -94,23 +94,21 @@ export const certifications = [
   },
 ];
 
-export const platforms = [
-  "Microsoft Fabric",
-  "Azure Databricks",
-  "Power BI",
-  "Azure Data Factory",
-  "OneLake",
-  "Delta Lake",
-  "Unity Catalog",
-  "Microsoft Purview",
-  "Azure Synapse",
-  "SQL Server",
-  "SAP",
-  "Odoo",
-  "Apache Spark",
-  "Python",
-  "Microsoft Foundry",
-];
+// Logo strip under the hero. Put each logo in /public/images/logos/ with the file name below,
+// as a landscape, transparent PNG or SVG (the site checks for .svg first, then .png).
+// Logos are shown in one dark grey, so colours don't matter. Until a file is added, the name shows as text.
+export const trustedBy = {
+  label: "Trusted by professionals at",
+  logos: [
+    { name: "MyCondy", file: "mycondy" },
+    { name: "EcomCircles", file: "ecomcircles" },
+    { name: "Inde Technology", file: "inde-technology" },
+    { name: "Systems", file: "systems" },
+    { name: "ABN AMRO", file: "abn-amro" },
+    { name: "Fabric Forge", file: "fabric-forge" },
+    { name: "Kimura", file: "kimura" },
+  ],
+};
 
 export type Service = {
   title: string;
