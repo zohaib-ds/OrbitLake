@@ -17,12 +17,12 @@ After adding images, commit and push: the site rebuilds and picks them up.
 | `logos/inde-technology.png` | Inde Technology logo | same as above |
 | `logos/systems.png` | Systems logo | same as above |
 | `logos/abn-amro.png` | ABN AMRO logo | same as above |
-| `logos/fabric-forge.png` | Fabric Forge logo | same as above |
+| `logos/primark.png` | Primark logo | same as above |
 | `logos/kimura.png` | Kimura logo | same as above |
 
 Tips
 - Keep each JPG under about 400 KB. Squoosh (squoosh.app) shrinks images without visible loss.
-- Logos are turned into one dark grey automatically, so any colour is fine. They need a **transparent** background: a white box would turn into a grey block. Until a logo is added, the company name shows as grey text.
+- Logos are turned into one dark grey automatically, so any colour is fine. A transparent background is best, but a plain white background also works now. Avoid logos on a coloured or dark background (white text on a coloured box), since that box would show up grey. Until a logo is added, the company name shows as grey text.
 - File names are case-sensitive: `portrait.jpg`, not `Portrait.JPG`.
 - The picture shown when the site is shared on LinkedIn or WhatsApp is generated automatically, so you don't need to add one.
 - A logo isn't needed yet. When it's ready, it replaces the text "OrbitLake" in the top bar and `src/app/icon.svg` (the browser tab icon).
