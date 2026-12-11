@@ -105,7 +105,7 @@ export const trustedBy = {
     { name: "Inde Technology", file: "inde-technology" },
     { name: "Systems", file: "systems" },
     { name: "ABN AMRO", file: "abn-amro" },
-    { name: "Fabric Forge", file: "fabric-forge" },
+    { name: "Primark", file: "primark" },
     { name: "Kimura", file: "kimura" },
   ],
 };

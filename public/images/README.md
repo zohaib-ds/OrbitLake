@@ -17,7 +17,7 @@ After adding images, commit and push: the site rebuilds and picks them up.
 | `logos/inde-technology.png` | Inde Technology logo | same as above |
 | `logos/systems.png` | Systems logo | same as above |
 | `logos/abn-amro.png` | ABN AMRO logo | same as above |
-| `logos/fabric-forge.png` | Fabric Forge logo | same as above |
+| `logos/primark.png` | Primark logo | same as above |
 | `logos/kimura.png` | Kimura logo | same as above |
 
 Tips
